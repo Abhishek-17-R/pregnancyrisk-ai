@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Fraunces";
+    --font-body: "Figtree";
+    --font-mono: "Lora";
+    --radius: 0.75rem;
+
+    --background: 0.97 0.02 40;
+    --foreground: 0.15 0 0;
+    --card: 0.99 0.01 40;
+    --card-foreground: 0.15 0 0;
+    --popover: 0.99 0.01 40;
+    --popover-foreground: 0.15 0 0;
+
+    --primary: 0.63 0.16 15;
+    --primary-foreground: 0.99 0 0;
+
+    --secondary: 0.66 0.13 290;
+    --secondary-foreground: 0.15 0 0;
+    --muted: 0.9 0.02 40;
+    --muted-foreground: 0.5 0 0;
+
+    --accent: 0.65 0.1 142;
+    --accent-foreground: 0.99 0 0;
+
+    --destructive: 0.55 0.18 14;
+    --destructive-foreground: 0.99 0 0;
+
+    --border: 0.92 0.01 40;
+    --input: 0.97 0.02 40;
+    --ring: 0.63 0.16 15;
+
+    --chart-1: 0.65 0.1 142;
+    --chart-2: 0.66 0.13 290;
+    --chart-3: 0.55 0.18 14;
+    --chart-4: 0.68 0.14 22;
+    --chart-5: 0.63 0.16 15;
+
+    --sidebar: 0.97 0.02 40;
+    --sidebar-foreground: 0.15 0 0;
+    --sidebar-primary: 0.63 0.16 15;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.9 0.02 40;
+    --sidebar-accent-foreground: 0.3 0 0;
+    --sidebar-border: 0.92 0.01 40;
+    --sidebar-ring: 0.63 0.16 15;
+  }
+
+  .dark {
+    --background: 0.14 0.01 35;
+    --foreground: 0.94 0 0;
+    --card: 0.18 0.01 35;
+    --card-foreground: 0.94 0 0;
+    --popover: 0.22 0.01 35;
+    --popover-foreground: 0.94 0 0;
+
+    --primary: 0.68 0.18 15;
+    --primary-foreground: 0.14 0.01 35;
+
+    --secondary: 0.72 0.15 290;
+    --secondary-foreground: 0.94 0 0;
+    --muted: 0.22 0.01 35;
+    --muted-foreground: 0.62 0 0;
+
+    --accent: 0.7 0.12 142;
+    --accent-foreground: 0.14 0.01 35;
+
+    --destructive: 0.62 0.16 14;
+    --destructive-foreground: 0.14 0.01 35;
+
+    --border: 0.26 0.02 35;
+    --input: 0.26 0.02 35;
+    --ring: 0.68 0.18 15;
+
+    --chart-1: 0.7 0.12 142;
+    --chart-2: 0.72 0.15 290;
+    --chart-3: 0.62 0.16 14;
+    --chart-4: 0.74 0.16 22;
+    --chart-5: 0.68 0.18 15;
+
+    --sidebar: 0.18 0.01 35;
+    --sidebar-foreground: 0.94 0 0;
+    --sidebar-primary: 0.68 0.18 15;
+    --sidebar-primary-foreground: 0.14 0.01 35;
+    --sidebar-accent: 0.22 0.01 35;
+    --sidebar-accent-foreground: 0.8 0 0;
+    --sidebar-border: 0.26 0.02 35;
+    --sidebar-ring: 0.68 0.18 15;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("/assets/fonts/Lora.woff2") format("woff2");
+  font-weight: 400;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .text-maternal {
+    @apply text-primary font-display text-lg leading-relaxed;
+  }
+
+  .badge-success {
+    @apply inline-flex items-center px-4 py-2 rounded-full bg-accent text-accent-foreground text-sm font-semibold;
+  }
+
+  .badge-alert {
+    @apply inline-flex items-center px-4 py-2 rounded-full bg-destructive text-destructive-foreground text-sm font-semibold;
+  }
+
+  .elevation-card {
+    @apply bg-card text-card-foreground border border-border rounded-lg shadow-md;
+  }
+
+  .healthcare-input {
+    @apply bg-input border border-border rounded-lg px-4 py-3 text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-smooth;
+  }
+
+  .maternal-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--primary) / 0.08),
+      oklch(var(--secondary) / 0.05)
+    );
+  }
+
+  .caring-shadow {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "overview": "PregnancyRisk AI is a high-risk pregnancy classification and maternal health support system that uses a Random Forest ML model to classify pregnancies as High-Risk or Low-Risk. It supports manual data entry and PDF uploads, provides trimester-specific advice, saves patient histories, and offers a multi-language chatbot.",
+  "features": [
+    "High-Risk / Low-Risk pregnancy classification using Random Forest ML",
+    "Trimester detection and month-by-month personalized clinical advice",
+    "Patient history storage with notes and trimester tracking",
+    "PDF upload support for antenatal, ultrasound, and MatriCare reports",
+    "Multi-language chatbot (8 Indian languages + English)",
+    "Downloadable PDF reports with trimester-specific guidance",
+    "User authentication with forgot password via security question",
+    "Pregnancy-themed warm UI with animated hero image"
+  ],
+  "category": "healthcare",
+  "tags": [
+    "pregnancy",
+    "healthcare",
+    "machine-learning",
+    "maternal-health",
+    "risk-classification",
+    "trimester",
+    "pdf",
+    "chatbot",
+    "internet-computer"
+  ],
+  "last_updated": "2026-04-27T17:28:46.197Z"
+}

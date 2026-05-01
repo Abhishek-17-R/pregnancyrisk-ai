@@ -1,0 +1,98 @@
+type UserProfile = 
+ record {
+   createdAt: Timestamp;
+   dateOfBirth: opt text;
+   id: UserId;
+   identifier: text;
+   name: opt text;
+   phone: opt text;
+   pregnancyMonth: opt nat;
+   profileImageUrl: opt text;
+   securityQuestion: text;
+   username: opt text;
+ };
+type UserId = principal;
+type UpdateProfilePayload = 
+ record {
+   dateOfBirth: opt text;
+   name: opt text;
+   phone: opt text;
+   pregnancyMonth: opt nat;
+   profileImageUrl: opt text;
+   username: opt text;
+ };
+type Timestamp = int;
+type SessionToken = text;
+type ProfileResult = 
+ variant {
+   err: text;
+   ok: UserProfile;
+ };
+type PregnancyInput = 
+ record {
+   age: nat;
+   ancVisits: nat;
+   bmi: float64;
+   diabetes: bool;
+   diastolicBP: nat;
+   hemoglobin: float64;
+   lmpDate: opt text;
+   parity: nat;
+   patientName: opt text;
+   patientNotes: opt text;
+   prevCSection: bool;
+   systolicBP: nat;
+ };
+type PredictionResult = 
+ record {
+   gestationalAgeWeeks: nat;
+   interpretation: text;
+   probability: float64;
+   riskCategory: text;
+   timestamp: Timestamp;
+   trimester: text;
+ };
+type PredictionRecord = 
+ record {
+   id: text;
+   input: PregnancyInput;
+   result: PredictionResult;
+   userId: UserId;
+ };
+type AuthResult = 
+ variant {
+   err: text;
+   ok: record {
+         profile: UserProfile;
+         token: SessionToken;
+       };
+ };
+service : {
+  getPredictionHistory: (token: SessionToken) ->
+   (variant {
+      err: text;
+      ok: vec PredictionRecord;
+    }) query;
+  getProfile: (token: SessionToken) -> (opt UserProfile) query;
+  getSecurityQuestion: (identifier: text) -> (opt text) query;
+  login: (identifier: text, passwordHash: text) -> (AuthResult);
+  logout: (token: SessionToken) -> ();
+  predict: (patientName: opt text, patientNotes: opt text, lmpDate: opt text,
+   age: nat, systolicBP: nat, diastolicBP: nat, hemoglobin: float64, bmi:
+   float64, diabetes: bool, parity: nat, prevCSection: bool, ancVisits:
+   nat) -> (PredictionResult) query;
+  register: (identifier: text, passwordHash: text, securityQuestion: 
+   text, securityAnswerHash: text) -> (AuthResult);
+  resetPasswordWithSecurityAnswer: (identifier: text, securityAnswerHash:
+   text, newPasswordHash: text) -> (AuthResult);
+  savePrediction: (token: SessionToken, patientName: opt text, patientNotes:
+   opt text, lmpDate: opt text, age: nat, systolicBP: nat, diastolicBP: 
+   nat, hemoglobin: float64, bmi: float64, diabetes: bool, parity: nat,
+   prevCSection: bool, ancVisits: nat) ->
+   (variant {
+      err: text;
+      ok: PredictionRecord;
+    });
+  updateProfile: (token: SessionToken, payload: UpdateProfilePayload) ->
+   (ProfileResult);
+}
